@@ -1,0 +1,48 @@
+/* Przejście na stronę projektu. Nazwy nadaje scripts/morph.js. */
+@view-transition { navigation: auto; }
+
+.morph-title { view-transition-name: title; width: fit-content; }
+.morph-shot { view-transition-name: shot; }
+
+::view-transition { background: #07080a; }
+::view-transition-group(shot),
+::view-transition-group(title) { animation-duration: .72s; animation-timing-function: cubic-bezier(.3, 1.18, .4, 1); }
+::view-transition-group(vinyl) { z-index: 1; }
+::view-transition-group(shot) { z-index: 2; }
+::view-transition-group(plate) { z-index: 3; }
+::view-transition-group(title) { z-index: 4; }
+
+/* obie strony pokazują ten sam zrzut, więc stary zostaje pod spodem, aż nowy go przykryje */
+::view-transition-old(shot),
+::view-transition-new(shot) { height: 100%; object-position: top; mix-blend-mode: normal; }
+::view-transition-old(shot) { object-fit: contain; animation: none; }
+::view-transition-new(shot) { object-fit: cover; animation: morph-in .22s .16s both; }
+::view-transition-old(shot):only-child { animation: morph-out .22s both; }
+::view-transition-old(title),
+::view-transition-new(title) { mix-blend-mode: normal; }
+::view-transition-old(title) { animation: morph-out .14s .2s both; }
+::view-transition-new(title) { animation: morph-in .14s .14s both; }
+
+/* biały winyl odpada razem z tabliczką, a przy powrocie wraca na miejsce */
+::view-transition-old(vinyl):only-child,
+::view-transition-old(plate):only-child { animation: vinyl-fall .5s cubic-bezier(.5, 0, .9, .6) both; }
+::view-transition-new(vinyl):only-child,
+::view-transition-new(plate):only-child { animation: vinyl-land .25s .42s cubic-bezier(.2, .8, .2, 1) both; }
+
+::view-transition-old(root) { animation: morph-out .22s both; }
+::view-transition-new(root) { animation: page-in .5s .16s cubic-bezier(.2, .8, .2, 1) both; }
+
+@keyframes morph-in { from { opacity: 0; } }
+@keyframes morph-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(36px); } }
+@keyframes vinyl-fall { 35% { opacity: 1; } to { opacity: 0; transform: translateY(75vh) rotate(16deg); } }
+@keyframes vinyl-land { from { opacity: 0; scale: 1.25; } }
+
+/* warstwy naklejki na czas przejścia */
+.sticker-parts { position: fixed; z-index: 70; pointer-events: none; }
+.sticker-parts > * { position: absolute; max-width: none; }
+.sticker-parts > div { font-family: "Unbounded", sans-serif; font-weight: 700; line-height: 1; white-space: nowrap; color: #f6f8f9; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}

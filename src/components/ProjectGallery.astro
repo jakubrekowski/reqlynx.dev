@@ -1,31 +1,12 @@
 ---
 interface Props {
   screenshots: string[];
+  name: string;
+  /** Pierwszy obraz jest głównym obrazem strony i bierze udział w przejściu. */
+  lead?: boolean;
 }
-const { screenshots } = Astro.props;
+const { screenshots, name, lead = false } = Astro.props;
 ---
-
-<div class="project-gallery">
-  {screenshots.map((src, index) => (
-    <div class="gallery-item">
-      <img src={src} alt={`Project screenshot ${index + 1}`} loading="lazy" />
-      <div class="gallery-frame"></div>
-    </div>
-  ))}
+<div class="gallery">
+  {screenshots.map((src, i) => <img class:list={{ 'morph-shot': lead && !i }} src={src} alt={`${name}, screenshot ${i + (lead ? 1 : 2)}`} loading={lead ? 'eager' : 'lazy'} fetchpriority={lead ? 'high' : 'auto'} decoding={lead ? 'sync' : 'async'} />)}
 </div>
-
-<style>
-  .project-gallery {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 40px;
-    margin: 40px 0 64px;
-  }
-  
-  @media (max-width: 720px) {
-    .project-gallery {
-      gap: 24px;
-      margin: 32px 0 48px;
-    }
-  }
-</style>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReqLynx Digitalworks brandbook</title>
+<style>
+@font-face { font-family: Unbounded; src: url(../public/brand/fonts/static/Unbounded-Regular.ttf); font-weight: 400; }
+@font-face { font-family: Unbounded; src: url(../public/brand/fonts/static/Unbounded-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Unbounded; src: url(../public/brand/fonts/static/Unbounded-ExtraBold.ttf); font-weight: 800; }
+@font-face { font-family: Onest; src: url(../public/brand/fonts/static/Onest-Regular.ttf); font-weight: 400; }
+@font-face { font-family: Onest; src: url(../public/brand/fonts/static/Onest-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: Onest; src: url(../public/brand/fonts/static/Onest-Bold.ttf); font-weight: 700; }
+@page { size: 1600px 1000px; margin: 0; }
+:root { --lime: #b1d600; --black: #07080a; --light: #e6ebef; --grey: #a4adb6; --panel: #101317; --control: #1a1e24; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 22px/1.5 Onest; color: var(--light); background: var(--black); }
+.page { position: relative; width: 1600px; height: 1000px; padding: 84px 90px; overflow: hidden; break-after: page; background: var(--black); }
+.page:last-child { break-after: auto; }
+.lime { background: var(--lime); color: var(--black); }
+h1, h2, h3, .u { font-family: Unbounded; font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+h2 { font-size: 68px; }
+h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+p { color: var(--grey); max-width: 34em; }
+.lime p { color: #2b3300; }
+b { color: var(--light); }
+img, svg { display: block; }
+.head { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; margin-bottom: 60px; }
+.no { position: absolute; right: 90px; bottom: 40px; font-size: 18px; color: var(--grey); }
+.lime .no { color: #2b3300; }
+.grid { display: grid; gap: 24px; }
+.box { background: var(--panel); border-radius: 14px; display: grid; place-items: center; }
+.w { background: #fff; } .l { background: var(--lime); }
+.fill { position: absolute; }
+table { border-collapse: collapse; width: 100%; font-size: 20px; }
+td { padding: 13px 0; border-top: 2px solid var(--control); vertical-align: top; }
+td + td { padding-left: 30px; color: var(--grey); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><path id="lynx" fill="currentColor" fill-rule="evenodd" d="M256.09 130.2 245.32 122.55 199.24 0 253.18 73.87 244.66 43.36 298.82 105.35 280.08 129.96C280.08 129.96 327.95 218.28 367.15 263.29C385.19 284.01 418.92 305.59 418.92 305.59L379.73 246.4C482.01 258.72 595.26 324.9 595.26 324.9L667.89 412.45C665.95 475.58 683.12 483.47 683.12 483.47L771.48 586.36C756.72 657.6 710.34 694.06 710.34 694.06C701.87 759.94 600.17 776.47 600.17 776.47C602.97 770.98 608.22 765.74 600.58 755.09C593.23 744.82 567.25 723.47 538.66 723.2C515.94 722.99 498.97 733.59 496.13 754.54C486.83 823.28 523.16 853.61 523.16 853.61C493.71 846.03 475.26 805.72 475.26 805.72C473.59 838.15 505.73 880.87 505.73 880.87C424.09 933.9 416.3 1000 416.3 1000C354.83 972.77 288.43 910.67 288.43 910.67C272.21 888.29 248.61 795.82 248.61 795.82C246.4 859.13 254.3 886.76 254.3 886.76C196.1 839.22 176.25 703.72 176.25 703.72C136.01 734.15 88.33 827.91 88.33 827.91C61.68 785.7 66.19 689.14 66.19 689.14C75.48 666.99 190.6 569.13 190.6 569.13C161.46 567.88 0 687.87 0 687.87C17.65 616.67 61.5 540.53 61.5 540.53C76.21 511.03 168.97 443.85 168.97 443.85C123.95 449.14 37.57 515.28 37.57 515.28C98.43 422.12 181.5 337.48 181.5 337.48C178.04 245.07 256.09 130.2 256.09 130.2ZM271.09 425.99C271.09 425.99 310.71 358.33 356.85 331.7C356.85 331.7 275.9 258.78 267.63 208.97C267.63 208.97 190.3 331.48 271.09 425.99ZM434.41 438.52C434.41 438.52 323.91 466.74 275.61 512.68C275.61 512.68 249.99 551.33 239.08 594.1C239.08 594.1 232.81 661.44 260.62 729.66C260.62 729.66 258.51 709.65 273.84 689.8C273.84 689.8 281.5 746.63 299.68 766.92C317.85 787.21 388.57 844.67 450.65 853.54C450.65 853.54 336.86 739.52 382.75 623.51C382.75 623.51 339.69 662.68 328.46 680.92C328.46 680.92 339.74 506.49 434.41 438.52ZM521.8 446.66C533.25 448.21 579.56 485.5 579.56 485.5C588.61 481.98 624.28 490.62 624.28 490.62C617 487.58 612.25 478.65 606.5 462.41C602.72 451.72 597.86 451.1 587.19 445.97C576.53 440.85 521.8 446.66 521.8 446.66ZM361.14 221.2 411.62 139.67 370.82 41.82 439.68 123.82 426.53 138.88C426.53 138.88 444.37 208.41 475.05 247.91C475.05 247.91 420.12 226.59 361.14 221.2Z"/></defs></svg>
+
+<section class="page lime">
+  <svg class="fill" style="left:720px;top:-130px;height:1330px" viewBox="0 0 771 1000"><use href="#lynx"/></svg>
+  <img src="../public/brand/logo/two-line/svg/reqlynx-two-line-black.svg" style="height:132px">
+  <h1 style="position:absolute;left:90px;bottom:84px;font-size:92px">Brandbook</h1>
+</section>
+
+<section class="page">
+  <h2 style="font-size:132px;">All areas,<br>one person</h2>
+  <div style="position:absolute;left:90px;right:90px;bottom:120px;display:grid;grid-template-columns:repeat(4,1fr);gap:44px">
+    <div><h3>Plans it</h3><p style="margin-top:14px">What talks to what, and where the data lives.</p></div>
+    <div><h3>Builds it</h3><p style="margin-top:14px">Web, mobile and server.</p></div>
+    <div><h3>Keeps it running</h3><p style="margin-top:14px">Deploys, containers and monitoring.</p></div>
+    <div><h3>Makes it yours</h3><p style="margin-top:14px">Logo, website and the screens your team looks at all day.</p></div>
+  </div>
+  <p style="position:absolute;left:90px;top:440px;font-size:28px;max-width:32em">ReqLynx Digitalworks is the one-person studio of Jakub Rekowski. It makes software for busy places: trains, conventions, hotels and offices. The brand looks like a crew pass for those places.</p>
+  <span class="no">2</span>
+</section>
+
+<section class="page">
+  <h2>The logo</h2>
+  <img src="../public/brand/logo/horizontal/svg/reqlynx-horizontal-color.svg" style="width:1420px;margin-top:200px">
+  <div style="position:absolute;left:90px;right:90px;bottom:90px;display:grid;grid-template-columns:1fr 1fr;gap:80px">
+    <p>A lynx in profile and the full name set in Unbounded. “ReqLynx” is bold, “Digitalworks” is regular, and both have the same size.</p>
+    <p>The name is always whole. In a sentence you can shorten it to ReqLynx, with a capital R and a capital L.</p>
+  </div>
+  <span class="no">3</span>
+</section>
+
+<section class="page">
+  <div class="head"><h2>Five versions</h2><p>Start with the horizontal one. Take another when the space asks for it.</p></div>
+  <div class="grid" style="grid-template-columns:repeat(6,1fr);grid-template-rows:290px 290px">
+    <div class="box" style="grid-column:span 4"><img src="../public/brand/logo/horizontal/svg/reqlynx-horizontal-color.svg" style="width:760px"></div>
+    <div class="box" style="grid-column:span 2;grid-row:span 2"><img src="../public/brand/logo/stacked/svg/reqlynx-stacked-color.svg" style="width:330px"></div>
+    <div class="box" style="grid-column:span 2"><img src="../public/brand/logo/two-line/svg/reqlynx-two-line-color.svg" style="width:360px"></div>
+    <div class="box" style="grid-column:span 1"><img src="../public/brand/logo/symbol/svg/reqlynx-symbol-lime.svg" style="height:150px"></div>
+    <div class="box" style="grid-column:span 1;padding:0 20px"><img src="../public/brand/logo/wordmark/svg/reqlynx-wordmark-white.svg" style="width:100%"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px;font-size:20px">
+    <p>Horizontal for headers, documents and signatures. Two lines when it’s narrow, like on a phone.</p>
+    <p>The symbol where the name is already near. The name alone where a symbol wouldn’t fit.</p>
+    <p>Stacked for square and tall places: stickers, badges, posters.</p>
+  </div>
+  <span class="no">4</span>
+</section>
+
+<section class="page">
+  <div class="head"><h2>Space around it</h2><p>Keep a margin as big as the height of the capital R on every side. Nothing enters it: no text, no edge, no other logo.</p></div>
+  <div class="box" style="height:400px">
+    <svg viewBox="-100 -100 2150.1 430" style="width:1240px">
+      <rect x="-100" y="-100" width="2150.1" height="430" fill="none" stroke="#b1d600" stroke-width="2.5" stroke-dasharray="12 10"/>
+      <rect x="0" y="0" width="1950.1" height="230" fill="none" stroke="#59626c" stroke-width="2"/>
+      <image href="../public/brand/logo/horizontal/svg/reqlynx-horizontal-color.svg" width="1950.1" height="230"/>
+      <g fill="none" stroke="#b1d600" stroke-width="3"><path d="M900 -98V-2M880 -98H920M880 -2H920M900 232V328M880 232H920M880 328H920M-98 115H-2M-98 95V135M-2 95V135M1952 115H2048M1952 95V135M2048 95V135"/></g>
+    </svg>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:70px;align-items:end;margin-top:54px">
+    <div><img src="../public/brand/logo/horizontal/svg/reqlynx-horizontal-color.svg" style="width:180px"><p style="margin-top:16px">180 px or 40 mm</p></div>
+    <div><img src="../public/brand/logo/two-line/svg/reqlynx-two-line-color.svg" style="width:110px"><p style="margin-top:16px">110 px or 25 mm</p></div>
+    <div><img src="../public/brand/logo/symbol/svg/reqlynx-symbol-lime.svg" style="height:20px"><p style="margin-top:16px">20 px or 6 mm high</p></div>
+    <p>These are the smallest widths. Below them, change to the next version instead of shrinking the logo.</p>
+  </div>
+  <span class="no">5</span>
+</section>
+
+<section class="page">
+  <div class="head"><h2>Logo on colour</h2><p>The lime lynx with light text belongs on black. Everywhere else the logo has one colour.</p></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:290px 290px">
+    <div class="box" style="background:#07080a;border:2px solid var(--control)"><img src="../public/brand/logo/two-line/svg/reqlynx-two-line-color.svg" style="width:420px"></div>
+    <div class="box l"><img src="../public/brand/logo/two-line/svg/reqlynx-two-line-black.svg" style="width:420px"></div>
+    <div class="box w"><img src="../public/brand/logo/two-line/svg/reqlynx-two-line-black.svg" style="width:420px"></div>
+    <div class="box" style="background:#2f4b7c"><img src="../public/brand/logo/two-line/svg/reqlynx-two-line-white.svg" style="width:420px"></div>
+  </div>
+  <p style="margin-top:28px;max-width:60em">On photos and in other people’s colours, use white on dark and black on light. Lime on white is too faint to read.</p>
+  <span class="no">6</span>
+</section>
+
+<section class="page">
+  <svg class="fill" style="right:-120px;top:-150px;height:1360px;color:#b1d600" viewBox="0 0 771 1000"><use href="#lynx"/></svg>
+  <h2>The lynx</h2>
+  <p style="margin-top:30px;max-width:19em">It looks right, with its mouth open and its ears up. It can be huge and run off the page, as long as you still see the eye, an ear and the mouth.</p>
+  <p style="margin-top:20px;max-width:19em">Don’t mirror it. It’s always one flat colour. The exception is the pass, where it’s printed in foil.</p>
+  <div style="position:absolute;left:90px;bottom:90px;display:flex;gap:28px;align-items:end">
+    <img src="../public/brand/icons/app-icon.svg" style="width:170px;border-radius:38px;outline:2px solid var(--control)">
+    <img src="../public/brand/icons/avatar-lime.svg" style="width:170px;border-radius:50%">
+    <img src="../public/brand/icons/favicon.svg" style="width:64px;outline:2px solid var(--control);border-radius:14px">
+  </div>
+</section>
+
+<section class="page">
+  <div class="head"><h2>Please don’t</h2><p>If you need something that isn’t in the pack, write to hello@reqlynx.dev.</p></div>
+  <div class="grid" id="dont" style="grid-template-columns:repeat(3,1fr);gap:30px 24px">
+    <div><div class="box"><img src="../public/brand/logo/two-line/svg/reqlynx-two-line-color.svg" style="width:220px;transform:scaleX(1.55)"></div><p>Stretch or squash it</p></div>
+    <div><div class="box"><img src="../public/brand/logo/two-line/svg/reqlynx-two-line-color.svg" style="width:290px;transform:rotate(-14deg)"></div><p>Tilt it</p></div>
+    <div><div class="box"><img src="../public/brand/logo/two-line/svg/reqlynx-two-line-color.svg" style="width:290px;filter:hue-rotate(200deg)"></div><p>Change its colours</p></div>
+    <div><div class="box w"><img src="../public/brand/logo/two-line/svg/reqlynx-two-line-lime.svg" style="width:290px"></div><p>Put lime on white</p></div>
+    <div><div class="box"><img src="../public/brand/logo/two-line/svg/reqlynx-two-line-color.svg" style="width:290px;filter:drop-shadow(0 0 14px #b1d600)"></div><p>Add a glow or a shadow</p></div>
+    <div><div class="box"><div style="display:flex;align-items:center;gap:16px"><img src="../public/brand/logo/symbol/svg/reqlynx-symbol-lime.svg" style="height:70px"><span style="font:600 34px Georgia">ReqLynx</span></div></div><p>Type the name in another font</p></div>
+  </div>
+  <style>#dont .box { height: 230px; } #dont p { margin-top: 12px; color: var(--light); }</style>
+  <span class="no">8</span>
+</section>
+
+<section class="page" style="padding:0;display:grid;grid-template-columns:9fr 3.6fr 2fr;grid-template-rows:1fr">
+  <div style="background:#07080a;padding:84px 60px 84px 90px;display:flex;flex-direction:column;justify-content:space-between">
+    <div><h2>Colours</h2><p style="margin-top:28px;max-width:22em">Mostly black, with light text. Lime is the smallest part, so it always means something: the lynx, the main button, the strap.</p></div>
+    <table style="font-size:19px">
+      <tr><td></td><td>HEX</td><td>RGB</td><td>CMYK</td><td>Pantone</td></tr>
+      <tr><td><b>Lime</b></td><td>#b1d600</td><td>177 214 0</td><td>28 0 100 0</td><td>3570 C<br>3570 U</td></tr>
+      <tr><td><b>Black</b></td><td>#07080a</td><td>7 8 10</td><td>100 61 32 96</td><td>Black 6 C<br>Black 6 U</td></tr>
+      <tr><td><b>Light</b></td><td>#e6ebef</td><td>230 235 239</td><td>10 2 0 0</td><td>656 C<br>656 U</td></tr>
+      <tr><td><b>Grey</b></td><td>#a4adb6</td><td>164 173 182</td><td>40 24 15 3</td><td>7543 C<br>7543 U</td></tr>
+      <tr><td><b>Panel</b></td><td>#101317</td><td>16 19 23</td><td colspan="2">Screens only, black in print</td></tr>
+      <tr><td><b>Control</b></td><td>#1a1e24</td><td>26 30 36</td><td colspan="2">Screens only, black in print</td></tr>
+    </table>
+    <p style="font-size:18px;max-width:46em">Print lime as a spot colour whenever you can. Take C on coated paper and U on uncoated. Black&nbsp;6&nbsp;U dries to a dark grey, so for a deep black on uncoated paper use black stock. CMYK is for coated paper.</p>
+  </div>
+  <div style="display:grid;grid-template-rows:2fr 2fr 3fr 3fr">
+    <div style="background:#101317"></div><div style="background:#1a1e24"></div><div style="background:#a4adb6"></div><div style="background:#e6ebef"></div>
+  </div>
+  <div style="background:#b1d600"></div>
+</section>
+
+<section class="page">
+  <div class="head"><h2>Readable pairs</h2><p>The number is the contrast ratio. Normal text needs at least 4.5.</p></div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)" id="pairs">
+    <div style="background:#07080a;color:#e6ebef;outline:2px solid #1a1e24;outline-offset:-2px"><span>Light on black</span><b class="u">16.7</b></div>
+    <div style="background:#07080a;color:#a4adb6;outline:2px solid #1a1e24;outline-offset:-2px"><span>Grey on black</span><b class="u">8.8</b></div>
+    <div style="background:#07080a;color:#b1d600;outline:2px solid #1a1e24;outline-offset:-2px"><span>Lime on black</span><b class="u">11.9</b></div>
+    <div style="background:#b1d600;color:#07080a"><span>Black on lime</span><b class="u">11.9</b></div>
+    <div style="background:#fff;color:#07080a"><span>Black on white</span><b class="u">20.0</b></div>
+    <div style="background:#fff;color:#b1d600"><span style="color:#07080a">Lime on white, never</span><b class="u">1.7</b></div>
+  </div>
+  <style>#pairs > div { height: 300px; border-radius: 14px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; } #pairs b { color: inherit; font-size: 96px; } #pairs span { font-weight: 600; }</style>
+  <span class="no">10</span>
+</section>
+
+<section class="page lime">
+  <div class="u" style="font-size:204px;margin-left:-10px;letter-spacing:-.045em">Unbounded</div>
+  <p class="u" style="font-weight:400;font-size:43px;line-height:1.35;max-width:none;margin-top:50px;letter-spacing:-.02em;color:#07080a">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>ąćęłńóśźż 0123456789 ?!&amp;</p>
+  <div style="position:absolute;left:90px;right:90px;bottom:90px;display:grid;grid-template-columns:1fr 1fr;gap:80px">
+    <p>For headings and big numbers. Bold, close-set, line height 1. Write headings the way you’d write a sentence, without all caps.</p>
+    <p>It’s wide, so keep headings to a few words. Never set a paragraph in it. Regular weight appears only in the logo.</p>
+  </div>
+  <span class="no">11</span>
+</section>
+
+<section class="page">
+  <div style="font:700 236px/1 Onest;letter-spacing:-.04em;margin-left:-12px">Onest</div>
+  <p style="font-size:46px;line-height:1.35;max-width:none;margin-top:44px;color:var(--light)">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>ąćęłńóśźż 0123456789 ?!&amp;</p>
+  <div style="position:absolute;left:90px;right:90px;bottom:90px;display:grid;grid-template-columns:1fr 1fr;gap:80px">
+    <p>For everything you read: paragraphs, buttons, menus, tables. Regular for text, bold for buttons and values. At least 16 px on a screen and 9 pt on paper.</p>
+    <p>Both fonts are free under the SIL Open Font License and both have Polish letters. The files are in the pack.</p>
+  </div>
+  <span class="no">12</span>
+</section>
+
+<section class="page">
+  <div class="head"><h2>Type in use</h2><p>Three sizes are enough for most pages. The jump between them is big on purpose.</p></div>
+  <div style="display:grid;grid-template-columns:1fr 330px;gap:60px;align-items:center;background:var(--panel);border-radius:14px;padding:56px 60px">
+    <div class="u" style="font-size:92px;white-space:nowrap">Take your seat</div><p>Title: Unbounded bold, 72 to 112 px, line height 1</p>
+    <div class="u" style="font-size:40px;line-height:1.1">Pick it on the plan of the coach</div><p>Heading: Unbounded bold, 28 to 60 px</p>
+    <div style="font-size:24px;color:var(--light);max-width:32em">Seats that are taken turn dark. If you travel together, the next free seat is the one beside you.</div><p>Text: Onest regular, 17 to 20 px, line height 1.5, up to 62 characters in a line</p>
+    <div><span style="display:inline-block;background:var(--lime);color:#07080a;font-weight:700;padding:15px 26px;border-radius:10px">Choose a seat</span></div><p>Button: Onest bold on lime, one main button at a time</p>
+  </div>
+  <span class="no">13</span>
+</section>
+
+<section class="page">
+  <img class="fill" src="img/home.jpg" style="right:0;top:0;height:1000px;clip-path:inset(0 0 0 58%)">
+  <h2>The pass</h2>
+  <p style="margin-top:30px;max-width:22em">The main picture of the brand is a crew pass on a lime strap. It says who’s in front of you and that they’re allowed in everywhere.</p>
+  <p style="margin-top:20px;max-width:22em">The lynx is on the front in foil, above the name in Unbounded, with a barcode below. The strap repeats the full name in black on lime.</p>
+  <p style="margin-top:20px;max-width:22em">On a screen the pass hangs and swings when you touch it. The foil changes with your movement and never by itself.</p>
+  <div style="position:absolute;left:-40px;bottom:44px;width:1700px;background:var(--lime);color:#07080a;font:800 30px Unbounded;letter-spacing:-.02em;padding:18px 0;white-space:nowrap;overflow:hidden">ReqLynx Digitalworks &nbsp; ReqLynx Digitalworks &nbsp; ReqLynx Digitalworks &nbsp; ReqLynx Digitalworks &nbsp; ReqLynx Digitalworks</div>
+</section>
+
+<section class="page">
+  <div class="head"><h2>Client logos</h2><p>Clients and projects are stickers on a wall. The cut follows the shape of the logo, with an even white edge.</p></div>
+  <div style="height:420px;border-radius:14px;background:url(img/stickers.jpg) 50%/100%"></div>
+  <p style="margin:18px 0 26px;max-width:60em">On stickers client logos keep their own colours. Always start from a vector file.</p>
+  <div class="box" style="grid-template-columns:repeat(4,1fr);height:130px;padding:0 40px">
+    <img class="cl" src="../public/clients/railops.svg"><img class="cl" src="../public/clients/vfp.svg"><img class="cl" src="../public/clients/fuzzler.svg"><img class="cl" src="../public/clients/ameliowka.svg">
+  </div>
+  <style>.cl { width: 230px; filter: brightness(0) invert(1); }</style>
+  <p style="margin-top:20px;max-width:60em">Next to text they’re flat and white, without a box of their own.</p>
+  <span class="no">15</span>
+</section>
+
+<section class="page">
+  <div class="head"><h2>How it sounds</h2><p>Like one person talking to another. Short sentences, everyday words, and the thing itself before any praise.</p></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px" id="voice">
+    <div style="background:var(--lime);color:#07080a"><h3>Write</h3><p>I build ticket shops for steam trains.</p><p>Pick seat 16 in the real coach.</p><p>If it breaks at 3 AM, they call me.</p><p>End must be later than start.</p></div>
+    <div style="background:var(--panel)"><h3>Leave out</h3><p>We deliver innovative end-to-end ticketing solutions.</p><p>A seamless, immersive seat selection experience.</p><p>Robust 24/7 enterprise-grade reliability.</p><p>Oops! Something went wrong.</p></div>
+  </div>
+  <style>#voice > div { border-radius: 14px; padding: 44px 50px; } #voice p { font-size: 29px; line-height: 1.35; margin-top: 26px; color: inherit; } #voice > div:last-child p { color: var(--grey); }</style>
+  <p style="margin-top:34px;max-width:60em">It’s “I”, because the studio is one person. Say what happened and what to do next. No all caps and no emoji.</p>
+  <span class="no">16</span>
+</section>
+
+<section class="page">
+  <h2>Seen together</h2>
+  <div style="position:absolute;left:90px;top:220px;width:900px;height:562px;border-radius:14px;overflow:hidden;outline:2px solid var(--control)"><img src="img/project.jpg" style="width:900px"></div>
+  <img src="../public/brand/social/link-preview-1200x630.svg" style="position:absolute;right:90px;top:220px;width:496px;outline:2px solid var(--control)">
+  <img src="../public/brand/icons/avatar-lime.svg" style="position:absolute;right:346px;top:512px;width:240px;border-radius:14px">
+  <div class="box w" style="position:absolute;right:90px;top:512px;width:232px;height:240px;border-radius:14px"><img src="../public/brand/logo/stacked/svg/reqlynx-stacked-black.svg" style="width:160px"></div>
+  <img src="../public/brand/social/linkedin-1584x396.svg" style="position:absolute;right:90px;top:782px;width:496px">
+  <span class="no">17</span>
+</section>
+
+<section class="page lime">
+  <h2>What’s in the pack</h2>
+  <table style="margin-top:64px;font-size:24px" id="files">
+    <tr><td><b>logo</b></td><td>Five versions, each in SVG, PDF and transparent PNG</td></tr>
+    <tr><td><b>icons</b></td><td>Favicon, app icon and profile pictures</td></tr>
+    <tr><td><b>social</b></td><td>Link preview, GitHub and LinkedIn images</td></tr>
+    <tr><td><b>colors</b></td><td>The palette as CSS and JSON, with Pantone and CMYK</td></tr>
+    <tr><td><b>fonts</b></td><td>Unbounded and Onest with their licences</td></tr>
+  </table>
+  <style>#files td { border-color: #8fae00; padding: 20px 0; color: #2b3300; } #files b { color: #07080a; font: 700 24px Unbounded; letter-spacing: -.03em; } #files td:first-child { width: 300px; }</style>
+  <p style="margin-top:44px;font-size:24px;max-width:44em">SVG for screens, PDF for print. Take PNG only where nothing else is accepted.</p>
+  <div style="position:absolute;left:90px;right:90px;bottom:84px;display:flex;justify-content:space-between;align-items:end"><img src="../public/brand/logo/horizontal/svg/reqlynx-horizontal-black.svg" style="width:560px"><span class="u" style="font-size:26px">hello@reqlynx.dev</span></div>
+</section>
+
+</body>
+</html>
