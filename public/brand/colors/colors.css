@@ -1,0 +1,8 @@
+:root {
+  --lime: #b1d600; /* Lime, Pantone 3570 C, Pantone 3570 U */
+  --black: #07080a; /* Black, Pantone Black 6 C, Pantone Black 6 U */
+  --light: #e6ebef; /* Light, Pantone 656 C, Pantone 656 U */
+  --grey: #a4adb6; /* Grey, Pantone 7543 C, Pantone 7543 U */
+  --panel: #101317; /* Panel */
+  --control: #1a1e24; /* Control */
+}

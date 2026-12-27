@@ -1,0 +1,8 @@
+[
+  {"id": "lime", "name": "Lime", "hex": "#b1d600", "rgb": [177, 214, 0], "cmyk": [28, 0, 100, 0], "pantone": ["3570 C", "3570 U"], "use": "The lynx, main buttons, the strap"},
+  {"id": "black", "name": "Black", "hex": "#07080a", "rgb": [7, 8, 10], "cmyk": [100, 61, 32, 96], "pantone": ["Black 6 C", "Black 6 U"], "use": "Page background, text on lime"},
+  {"id": "light", "name": "Light", "hex": "#e6ebef", "rgb": [230, 235, 239], "cmyk": [10, 2, 0, 0], "pantone": ["656 C", "656 U"], "use": "Headings and text"},
+  {"id": "grey", "name": "Grey", "hex": "#a4adb6", "rgb": [164, 173, 182], "cmyk": [40, 24, 15, 3], "pantone": ["7543 C", "7543 U"], "use": "Secondary text"},
+  {"id": "panel", "name": "Panel", "hex": "#101317", "rgb": [16, 19, 23], "use": "Panels on black, screens only"},
+  {"id": "control", "name": "Control", "hex": "#1a1e24", "rgb": [26, 30, 36], "use": "Fields and quiet buttons, screens only"}
+]

@@ -3,185 +3,101 @@
   "$id": "site.schema.json",
   "title": "Site",
   "type": "object",
-  "required": ["brand", "nav", "hero", "services", "stack", "marquee", "about", "contact", "footer"],
-  "properties": {
-    "brand": {
+  "definitions": {
+    "block": {
       "type": "object",
-      "required": ["name1", "name2", "icon"],
+      "required": [
+        "heading",
+        "text"
+      ],
       "properties": {
-        "name1": { "type": "string" },
-        "name2": { "type": "string" },
-        "icon": { "type": "string" }
-      }
-    },
-    "nav": {
-      "type": "object",
-      "required": ["links", "cta"],
-      "properties": {
-        "links": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["label", "href"],
-            "properties": {
-              "label": { "type": "string" },
-              "href": { "type": "string" }
-            }
-          }
+        "heading": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
         },
         "cta": {
-          "type": "object",
-          "required": ["label", "href"],
-          "properties": {
-            "label": { "type": "string" },
-            "href": { "type": "string" }
+          "type": "string"
+        },
+        "moreHeading": {
+          "type": "string"
+        },
+        "more": {
+          "type": "array",
+          "items": {
+            "type": "string"
           }
         }
       }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "href"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "brand",
+    "mail",
+    "call",
+    "nav",
+    "hero",
+    "roles",
+    "clients",
+    "projects",
+    "footer"
+  ],
+  "properties": {
+    "brand": {
+      "type": "string"
+    },
+    "mail": {
+      "type": "string"
+    },
+    "call": {
+      "type": "string"
+    },
+    "nav": {
+      "$ref": "#/definitions/links"
     },
     "hero": {
-      "type": "object",
-      "required": ["statusLabel", "headlineHtml", "introHtml", "ctas", "codeWindow"],
-      "properties": {
-        "statusLabel": { "type": "string" },
-        "headlineHtml": { "type": "string" },
-        "introHtml": { "type": "string" },
-        "ctas": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["label", "href"],
-            "properties": {
-              "label": { "type": "string" },
-              "href": { "type": "string" },
-              "primary": { "type": "boolean" },
-              "arrow": { "type": "string", "enum": ["→", "↗"] }
-            }
-          }
-        },
-        "codeWindow": {
-          "type": "object",
-          "required": ["tabs", "path", "files", "sourceHtml"],
-          "properties": {
-            "tabs": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "required": ["label"],
-                "properties": {
-                  "label": { "type": "string" },
-                  "active": { "type": "boolean" }
-                }
-              }
-            },
-            "path": { "type": "string" },
-            "files": { "type": "string", "description": "raw HTML for sidebar tree" },
-            "sourceHtml": { "type": "string", "description": "highlighted source HTML" },
-            "lines": { "type": "integer" }
-          }
-        }
-      }
+      "$ref": "#/definitions/block"
     },
-    "services": {
-      "type": "object",
-      "required": ["heading", "intro", "items"],
-      "properties": {
-        "heading": { "type": "string" },
-        "intro": { "type": "string" },
-        "items": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["num", "title", "body", "icon"],
-            "properties": {
-              "num": { "type": "string" },
-              "title": { "type": "string" },
-              "body": { "type": "string" },
-              "icon": { "type": "string", "description": "inline SVG paths markup" }
-            }
-          }
-        }
-      }
-    },
-    "stack": {
-      "type": "object",
-      "required": ["heading", "items"],
-      "properties": {
-        "heading": { "type": "string" },
-        "items": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["name"],
-            "properties": {
-              "name": { "type": "string" },
-              "featured": { "type": "boolean" }
-            }
-          }
-        }
-      }
-    },
-    "marquee": {
+    "roles": {
       "type": "array",
-      "items": { "type": "string" }
-    },
-    "about": {
-      "type": "object",
-      "required": ["heading", "paragraphs", "stats"],
-      "properties": {
-        "heading": { "type": "string" },
-        "paragraphs": { "type": "array", "items": { "type": "string" } },
-        "stats": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["num", "label"],
-            "properties": {
-              "num": { "type": "string" },
-              "label": { "type": "string" }
-            }
-          }
-        }
+      "items": {
+        "$ref": "#/definitions/block"
       }
     },
-    "contact": {
-      "type": "object",
-      "required": ["heading", "intro", "ctas", "meta"],
-      "properties": {
-        "heading": { "type": "string" },
-        "intro": { "type": "string" },
-        "ctas": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["label", "href"],
-            "properties": {
-              "label": { "type": "string" },
-              "href": { "type": "string" },
-              "primary": { "type": "boolean" },
-              "arrow": { "type": "string" }
-            }
-          }
-        },
-        "meta": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["text"],
-            "properties": {
-              "text": { "type": "string" },
-              "href": { "type": "string" }
-            }
-          }
-        }
-      }
+    "clients": {
+      "$ref": "#/definitions/block"
+    },
+    "projects": {
+      "$ref": "#/definitions/block"
     },
     "footer": {
       "type": "object",
-      "required": ["copyright", "version"],
       "properties": {
-        "copyright": { "type": "string" },
-        "version": { "type": "string" }
+        "text": {
+          "type": "string"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        }
       }
     }
   }

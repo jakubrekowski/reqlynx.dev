@@ -1,0 +1,8 @@
+---
+/** Pełne logo. Kształt generuje brand/logo.py, napis bierze kolor tekstu. */
+import logo from '../data/logo.json';
+interface Props { version?: keyof typeof logo }
+const { version = 'horizontal' } = Astro.props;
+const { width, height, mark, text } = logo[version];
+---
+<svg class={version} viewBox={`0 0 ${width} ${height}`} aria-hidden="true"><path class="mark" fill-rule="evenodd" d={mark} /><path fill="currentColor" d={text} /></svg>

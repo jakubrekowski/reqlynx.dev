@@ -1,137 +1,81 @@
 ---
+import '../styles/home.css';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import site from '../data/site.json';
-import projects from '../data/projects.json';
+import allProjects from '../data/projects.json';
+import { clients, projects } from '../data/wall.js';
 
-const { hero, services, stack, marquee, about, contact } = site;
-const cw = hero.codeWindow;
-const lineNumbers = Array.from({ length: cw.lines ?? 20 }, (_, i) => i + 1).join('\n');
+const { hero, roles } = site;
+const more = site.projects.more.map((id) => allProjects.find((p) => p.id === id)!);
+const strapText = Array(4).fill('ReqLynx Digitalworks').join('\u00a0\u00a0\u00a0');
 ---
-<Base title="Jakub Rekowski — ReqLynx Digitalworks" description="Fullstack developer, solution architect, devops & graphic designer. ReqLynx Digitalworks.">
-  <Nav />
+<Base title="Jakub Rekowski, ReqLynx Digitalworks" description={hero.text}>
   <main>
-    <section class="hero shell" data-screen-label="01 Hero">
-      <div class="hero-status">
-        <span class="dot"></span>
-        <span class="available">{hero.statusLabel}</span>
-      </div>
-      <h1 set:html={hero.headlineHtml} />
-      <div class="hero-sub">
-        <div class="ctas">
-          {hero.ctas.map((c) => (
-            <a href={c.href} class={`btn${c.primary ? ' btn-primary' : ''}`}>{c.label} <span class="arrow">{c.arrow}</span></a>
-          ))}
-        </div>
-        <p set:html={hero.introHtml} />
-      </div>
-
-      <div class="code-window" aria-hidden="true">
-        <div class="cw-bar">
-          <div class="cw-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
-          <div class="cw-tabs">
-            {cw.tabs.map((t) => <div class={`cw-tab${t.active ? ' active' : ''}`}>{t.label}</div>)}
+    <section id="scene">
+      <div class="stage">
+        <Nav />
+        <div class="lines">
+          <div class="on">
+            <h1>{hero.heading}</h1>
+            <p>{hero.text}</p>
+            <a class="btn" href="#contact">{hero.cta}</a>
           </div>
-          <div class="cw-path">{cw.path}</div>
+          {roles.map((role) => <div><h2>{role.heading}</h2><p>{role.text}</p></div>)}
         </div>
-        <div class="cw-body">
-          <aside class="cw-side" set:html={cw.files}></aside>
-          <div class="cw-code">
-            <div class="cw-lines">{lineNumbers}</div><div class="cw-source" set:html={cw.sourceHtml}></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        {[...marquee, ...marquee].map((m) => <span>{m}</span>)}
-      </div>
-    </div>
-
-    <section class="shell" id="services" data-screen-label="02 Services">
-      <div class="services-head">
-        <div>
-          <div class="eyebrow">// services</div>
-          <h2 set:html={services.heading} />
-        </div>
-        <p>{services.intro}</p>
-      </div>
-      <div class="services-grid">
-        {services.items.map((s) => (
-          <div class="service">
-            <span class="num">{s.num}</span>
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" set:html={s.icon} />
-            <h3 set:html={s.title} />
-            <p>{s.body}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <section class="stack" id="stack" data-screen-label="03 Stack">
-      <div class="shell">
-        <div class="stack-head">
-          <div class="eyebrow" style="justify-content:center">// stack</div>
-          <h2 set:html={stack.heading} />
-        </div>
-        <div class="stack-grid">
-          {stack.items.map((s) => (
-            <div class={`stack-cell${s.featured ? ' featured' : ''}`}>{s.name}</div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="shell" id="work" data-screen-label="04 Work">
-      <div class="projects-head">
-        <div>
-          <div class="eyebrow">// selected work</div>
-          <h2>Things I've <span class="brace">{'{'}</span>shipped<span class="brace">{'}'}</span>.</h2>
-        </div>
-        <p style="text-align:right">Ten production systems across events, transit, hospitality and corporate web. Each card opens a writeup with the brief, the architecture and the trade-offs.</p>
-      </div>
-      <div class="projects-grid">
-        {projects.map((p) => <ProjectCard project={p} />)}
-      </div>
-    </section>
-
-    <section class="shell" id="about" data-screen-label="05 About">
-      <div class="about-block">
-        <div>
-          <div class="eyebrow">// about</div>
-          <h2 set:html={about.heading} />
-        </div>
-        <div>
-          {about.paragraphs.map((p) => <p>{p}</p>)}
-          <div class="about-stats">
-            {about.stats.map((s) => (
-              <div class="stat"><div class="num">{s.num}</div><div class="lbl">{s.label}</div></div>
+        <svg class="strap" aria-hidden="true">
+          <path class="strap-path" id="strap" stroke-width="38" />
+          <text dy="6"><textPath href="#strap">{strapText}</textPath></text>
+          <rect class="strap-clip" width="58" height="30" rx="8" />
+        </svg>
+        <div class="badge" aria-hidden="true">
+          <div class="card">
+            {[0, 1].map(() => (
+              <div class="side-face"><div class="art"><i></i></div><b></b><span></span><div class="bar"></div></div>
             ))}
           </div>
         </div>
       </div>
     </section>
 
-    <section class="shell" id="contact" data-screen-label="06 Contact">
-      <div class="contact-block">
-        <div class="eyebrow" style="justify-content:center">// let's talk</div>
-        <h2 set:html={contact.heading} />
-        <p>{contact.intro}</p>
-        <div class="ctas">
-          {contact.ctas.map((c) => (
-            <a href={c.href} class={`btn${c.primary ? ' btn-primary' : ''}`}>{c.label} <span class="arrow">{c.arrow}</span></a>
-          ))}
-        </div>
-        <div class="contact-meta">
-          {contact.meta.map((m) => (
-            <span>{m.href ? <a href={m.href}>{m.text}</a> : m.text}</span>
-          ))}
-        </div>
+    <section class="stuck" id="clients">
+      <div class="stuck-head"><h2>{site.clients.heading}</h2><p class="note">{site.clients.text}</p></div>
+      <ul class="sr">{clients.map((c) => <li>{c.name}. {c.text}</li>)}</ul>
+      <div class="wall"></div>
+    </section>
+
+    <section class="stuck" id="projects">
+      <div class="stuck-head"><h2>{site.projects.heading}</h2><p class="note">{site.projects.text}</p></div>
+      <div class="wall">
+        <noscript><ul>{projects.map((p) => <li><a href={`/projects/${p.id}`}>{p.name}</a></li>)}</ul></noscript>
+      </div>
+      <div class="more">
+        <h2>{site.projects.moreHeading}</h2>
+        <div class="links">{more.map((project) => <ProjectCard project={project} />)}</div>
       </div>
     </section>
+
+    <section class="desk" id="contact">
+      <form action={`mailto:${site.mail}`} method="post" enctype="text/plain" data-mail={site.mail}>
+        <h2>Sign in at the desk</h2>
+        <label for="visitor-name">Your name</label>
+        <input id="visitor-name" name="name" maxlength="24" placeholder="Ola" autocomplete="name" />
+        <label for="visitor-topic">What are you here about?</label>
+        <input id="visitor-topic" name="topic" maxlength="60" placeholder="A booking system" autocomplete="off" />
+        <div class="actions">
+          <button class="btn">Send it to Jakub</button>
+          <a class="btn quiet" href={site.call} target="_blank" rel="noopener">Book a 30-minute call</a>
+        </div>
+        <p>It opens an e-mail to <a class="underline" href={`mailto:${site.mail}`}>{site.mail}</a>.</p>
+      </form>
+      <div class="bench" aria-hidden="true"></div>
+    </section>
   </main>
-  <Footer variant="home" />
+  <Footer />
 </Base>
+<script>
+  import '../scripts/badge.js';
+  import '../scripts/wall.js';
+</script>

@@ -1,0 +1,184 @@
+---
+// Strona robocza: nieindeksowana i nigdzie nielinkowana. Listy plików czyta z public/brand,
+// więc po przebudowaniu paczki (brand/pack.py) nic tu nie trzeba poprawiać.
+import fs from 'node:fs';
+import path from 'node:path';
+import '../styles/project.css';
+import '../styles/brand.css';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import colors from '../../brand/colors.json';
+
+const root = path.resolve('public/brand');
+const list = (dir: string) => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).filter((f) => f.isFile() && !f.name.startsWith('.')).map((f) => f.name);
+const weight = (file: string) => {
+  const kb = fs.statSync(path.join(root, file)).size / 1024;
+  return kb < 1000 ? `${Math.max(1, Math.round(kb))} KB` : `${(kb / 1024).toFixed(1)} MB`;
+};
+const number = (name: string) => Number(name.match(/-(\d+)\.png$/)?.[1]);
+
+const versions = [
+  { id: 'horizontal', name: 'Horizontal', text: 'The first choice. Use it whenever there is width for it.' },
+  { id: 'two-line', name: 'Two lines', text: 'For narrow places, such as a phone header.' },
+  { id: 'stacked', name: 'Stacked', text: 'For square and tall places.' },
+  { id: 'wordmark', name: 'Name only', text: 'When the lynx is already in view.' },
+  { id: 'symbol', name: 'Lynx only', text: 'For avatars, icons and stickers.' },
+].map((v) => ({
+  ...v,
+  art: [['color', 'Full colour'], ['white', 'White'], ['lime', 'Lime'], ['black', 'Black']]
+    .map(([color, label]) => ({ color, label, base: `reqlynx-${v.id}-${color}` }))
+    .filter(({ base }) => fs.existsSync(path.join(root, 'logo', v.id, 'svg', `${base}.svg`)))
+    .map((a) => ({
+      ...a,
+      src: `/brand/logo/${v.id}/svg/${a.base}.svg`,
+      files: [
+        { label: 'SVG', href: `/brand/logo/${v.id}/svg/${a.base}.svg` },
+        { label: 'PDF', href: `/brand/logo/${v.id}/pdf/${a.base}.pdf` },
+        ...list(`logo/${v.id}/png`).filter((f) => f.startsWith(`${a.base}-`)).sort((x, y) => number(x) - number(y))
+          .map((f) => ({ label: `PNG ${number(f)}`, href: `/brand/logo/${v.id}/png/${f}` })),
+      ],
+    })),
+}));
+
+const icons = list('icons');
+const iconSets = [
+  { name: 'App icon', src: 'app-icon.svg', files: icons.filter((f) => f.startsWith('app-icon')) },
+  { name: 'Favicon', src: 'favicon.svg', files: icons.filter((f) => f.startsWith('favicon')) },
+  { name: 'Avatar on black', src: 'avatar-black.svg', files: icons.filter((f) => f.startsWith('avatar-black')) },
+  { name: 'Avatar on lime', src: 'avatar-lime.svg', files: icons.filter((f) => f.startsWith('avatar-lime')) },
+].map((s) => ({
+  ...s,
+  files: s.files
+    .sort((x, y) => (number(x) || 0) - (number(y) || 0))
+    .map((f) => ({ label: `${path.extname(f).slice(1).toUpperCase()}${number(f) ? ` ${number(f)}` : ''}`, href: `/brand/icons/${f}` })),
+}));
+
+const social = [
+  { name: 'Link preview', id: 'link-preview-1200x630' },
+  { name: 'GitHub', id: 'github-1280x640' },
+  { name: 'LinkedIn cover', id: 'linkedin-1584x396' },
+];
+const fonts = [
+  { name: 'Unbounded', role: 'Headings and the logo', files: ['fonts', 'fonts/static'] },
+  { name: 'Onest', role: 'Everything else', files: ['fonts', 'fonts/static'] },
+].map((f) => ({
+  ...f,
+  files: f.files.flatMap((dir) => list(dir).filter((n) => n.startsWith(f.name)).map((n) => ({
+    label: n.endsWith('.txt') ? 'Licence' : n === `${f.name}.ttf` ? 'Variable' : n.replace(/^.*-|\.ttf$/g, '').replace('SemiBold', 'Semi bold').replace('ExtraBold', 'Extra bold'),
+    href: `/brand/${dir}/${n}`,
+  }))).sort((x, y) => Number(x.label === 'Licence') - Number(y.label === 'Licence')),
+}));
+---
+<Base title="ReqLynx brand files">
+  <meta slot="head" name="robots" content="noindex, nofollow, noarchive" />
+  <Nav />
+  <main class="brand">
+    <section class="project-head">
+      <h1>Brand files</h1>
+      <p>The brandbook, the whole pack, and every file on its own.</p>
+      <div class="actions">
+        <a class="btn" href="/brand/reqlynx-brand-pack.zip" download>Download everything, {weight('reqlynx-brand-pack.zip')}</a>
+        <a class="btn quiet" href="/brand/ReqLynx-brandbook.pdf" target="_blank">Open the brandbook</a>
+        <a class="btn quiet" href="/brand/ReqLynx-brandbook.pdf" download>Download the brandbook, {weight('ReqLynx-brandbook.pdf')}</a>
+      </div>
+    </section>
+
+    <section class="kit">
+      <h2>Logo</h2>
+      {versions.map((v) => (
+        <div class="version">
+          <h3>{v.name}</h3>
+          <p>{v.text}</p>
+          <ul class={`tiles ${v.id}`}>
+            {v.art.map((a) => (
+              <li>
+                <div class:list={['tile', a.color]}><img src={a.src} alt={`${v.name}, ${a.label.toLowerCase()}`} loading="lazy" /></div>
+                <b>{a.label}</b>
+                <div class="files">{a.files.map((f) => <a href={f.href} download aria-label={`${v.name}, ${a.label.toLowerCase()}, ${f.label}`}>{f.label}</a>)}</div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section class="kit">
+      <div class="lead"><h2>Colours</h2><p>Click a value to copy it. For print, take Pantone C on coated paper and U on uncoated.</p></div>
+      <ul class="swatches">
+        {colors.map((c) => (
+          <li>
+            <div class="swatch" style={`background:${c.hex}`}></div>
+            <h3>{c.name}</h3>
+            <p>{c.use}</p>
+            <dl>
+              {[
+                ['HEX', [c.hex]],
+                ['RGB', [c.rgb.join(' ')]],
+                ['CMYK', c.cmyk ? [c.cmyk.join(' ')] : []],
+                ['Pantone', c.pantone ?? []],
+              ].filter(([, values]) => values.length).map(([label, values]) => (
+                <div><dt>{label}</dt><dd>{(values as string[]).map((v) => <button type="button" data-copy={v}>{v}</button>)}</dd></div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <div class="files"><a href="/brand/colors/colors.css" download>CSS variables</a><a href="/brand/colors/colors.json" download>JSON</a></div>
+      <p class="sr" role="status" id="copied"></p>
+    </section>
+
+    <section class="kit">
+      <h2>Icons and avatars</h2>
+      <ul class="tiles icons">
+        {iconSets.map((s) => (
+          <li>
+            <img src={`/brand/icons/${s.src}`} alt={s.name} loading="lazy" />
+            <b>{s.name}</b>
+            <div class="files">{s.files.map((f) => <a href={f.href} download aria-label={`${s.name}, ${f.label}`}>{f.label}</a>)}</div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="kit">
+      <h2>Social images</h2>
+      <ul class="tiles social">
+        {social.map((s) => (
+          <li>
+            <img src={`/brand/social/${s.id}.png`} alt={s.name} loading="lazy" />
+            <b>{s.name}</b>
+            <div class="files">{['png', 'svg'].map((k) => <a href={`/brand/social/${s.id}.${k}`} download aria-label={`${s.name}, ${k.toUpperCase()}`}>{k.toUpperCase()}</a>)}</div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="kit">
+      <h2>Fonts</h2>
+      {fonts.map((f) => (
+        <div class="font">
+          <h3 style={`font-family:${f.name}`}>{f.name}</h3>
+          <p>{f.role}</p>
+          <div class="files">{f.files.map((x) => <a href={x.href} download aria-label={`${f.name}, ${x.label}`}>{x.label}</a>)}</div>
+        </div>
+      ))}
+    </section>
+  </main>
+  <Footer />
+  <script>
+    const status = document.getElementById('copied')!;
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+      const value = b.dataset.copy!;
+      let timer = 0;
+      b.addEventListener('click', async () => {
+        let text = 'Copied';
+        try { await navigator.clipboard.writeText(value); } catch { text = 'Not copied'; }
+        b.textContent = text;
+        status.textContent = `${text}: ${value}`;
+        clearTimeout(timer);
+        timer = window.setTimeout(() => { b.textContent = value; }, 1100);
+      });
+    });
+  </script>
+</Base>

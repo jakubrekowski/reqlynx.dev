@@ -1,0 +1,15 @@
+---
+/** Klient w danych projektu. Logo jednolicie białe, w kolorze jest na ścianie na stronie głównej. */
+import logo from '../data/logo.json';
+import { clients } from '../data/wall.js';
+const { org } = Astro.props;
+// własne produkty podpisuje pełne logo studia
+const client = org === 'Own product' ? { logo: '/clients/reqlynx.svg', ratio: logo.horizontal.width / logo.horizontal.height, ours: true } : clients.find((c) => c.name === org);
+---
+<div>
+  <dt>Client</dt>
+  <dd>
+    {client && <img class:list={['client-logo', { ours: client.ours }]} src={client.logo} alt="" style={`aspect-ratio:${client.ratio}`} />}
+    {org}
+  </dd>
+</div>

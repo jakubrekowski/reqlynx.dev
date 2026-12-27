@@ -1,0 +1,90 @@
+---
+/**
+ * Strona Notatype. Układ jak na stronach innych projektów, z jednym demem.
+ * Nie powtarza pokazów z notatype.app: tu widać, jak aplikacja ocenia granie.
+ * Nuty w src/data/scores.json narysował silnik Notatype (Verovio, czcionka Leland).
+ */
+import '../../styles/project.css';
+import '../../styles/demos.css';
+import '../../styles/notatype.css';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import ClientFact from '../../components/ClientFact.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import projects from '../../data/projects.json';
+import scores from '../../data/scores.json';
+
+const at = projects.findIndex((p) => p.id === 'notatype');
+const project = projects[at];
+const others = [1, 2, 3].map((n) => projects[(at + n) % projects.length]);
+
+const { svg, steps, end } = scores.ode;
+const sheet = svg.replace(/width="([\d.]+)px" height="([\d.]+)px"/, 'viewBox="0 0 $1 $2" aria-hidden="true"');
+---
+<Base title="Notatype, a ReqLynx project" description={project.summary}>
+  <Nav />
+  <main>
+    <section class="project-head">
+      <h1 class="morph-title">Notatype</h1>
+      <p>{project.summary}</p>
+      <div class="actions"><a class="btn" href={project.link} target="_blank" rel="noopener">Open notatype.app</a></div>
+    </section>
+
+    <div class="gallery">
+      <video class="morph-shot" muted loop playsinline preload="none" poster="/work/notatype.webp" data-src="/work/nota-song.mp4" aria-label="A song in Notatype"></video>
+    </div>
+
+    <section class="demo">
+      <div class="lead"><h2>How it judges your timing</h2><p>A few bars of Ode to Joy, graded with the same limits as in the app. Every note leaves a dot that shows how early or late it was.</p></div>
+      <div class="stage" id="play">
+        <div class="controls"><div data-mode></div><label class="field range"><span>Speed <output>75%</output></span><input type="range" min="25" max="150" step="5" value="75" /></label></div>
+        <div class="nota">
+          <div class="bar"><p class="say" aria-live="polite"></p><b class="verdict"></b></div>
+          <div class="view"><div class="head"></div><div class="score track" data-score="ode" set:html={sheet} /></div>
+          <div class="timing" role="img" aria-label="Chart of how early or late each note was"><span>Early</span><span>On time</span><span>Late</span><div class="plot"></div></div>
+          <div class="piano" role="group" aria-label="Piano keys"></div>
+        </div>
+        <div class="outcome"><div class="actions"><button class="btn" type="button" data-you>Play the right hand</button><button class="btn quiet" type="button" data-again>Start again</button></div>
+          <p class="hint fine">Click the keys or use your keyboard. A to K are the white keys, the row above has the black ones.</p></div>
+      </div>
+    </section>
+
+    <section class="story">
+      <div>
+        <h2>Overview</h2>
+        <p>Typists learn to keep their eyes on the text. Notatype teaches the same habit at the piano, in a course of 32 lessons that starts with two black keys and ends with ledger lines.</p>
+        <h2>The brief</h2>
+        <p>Beginners look up for the note and down for the key, and lose their place on the page each time. Showing a keyboard on the screen would only add a third place to look.</p>
+        <h2>Approach</h2>
+        <p>The course leaves the keyboard out and puts mistakes on the sheet itself. New notes carry finger numbers. Later a number comes back only after a wrong key, and in the end the note vanishes when it’s due. It works with a MIDI piano, or with a computer keyboard when there’s no piano around.</p>
+        <h2>What it does</h2>
+        <ul>
+          <li>Measures speed in notes a minute, with accuracy and evenness</li>
+          <li>Writes eight new bars for every sight-reading round, at five levels</li>
+          <li>Brings slow and missed notes back more often in the one-minute sprint</li>
+          <li>Opens your own MusicXML scores, which stay in the browser</li>
+        </ul>
+      </div>
+      <dl class="facts">
+        <ClientFact org={project.org} />
+        <div><dt>Year</dt><dd>{project.year}</dd></div>
+        <div><dt>My role</dt><dd>{project.role}</dd></div>
+        <div><dt>Built with</dt><dd>{project.tags.join(', ')}</dd></div>
+      </dl>
+    </section>
+
+    <div class="gallery">
+      <img src="/work/nota-course.webp" alt="Course page with 32 lessons and a ten-minute daily plan" loading="lazy" />
+      <img src="/work/nota-sprint.webp" alt="Note sprint, one minute of single notes" loading="lazy" />
+    </div>
+
+    <section class="others">
+      <h2>More projects</h2>
+      <div class="links">{others.map((p) => <ProjectCard project={p} />)}</div>
+    </section>
+  </main>
+  <Footer />
+  <script type="application/json" id="music" set:html={JSON.stringify({ ode: { steps, end } })} />
+</Base>
+<script>import '../../scripts/notatype.js';</script>

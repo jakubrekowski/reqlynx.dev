@@ -1,8 +1,51 @@
 [
   {
-    "$schema": "../schemas/projects.schema.json",
+    "id": "railops-retail-studio",
+    "name": "RailOps Retail Studio",
+    "org": "RailOps",
+    "year": "2026",
+    "role": "Fullstack",
+    "summary": "Ticket shop for steam trains. You pick your seat on a plan of the real coach, in the language and currency you think in.",
+    "tags": [
+      "NextJS",
+      "PostgreSQL",
+      "OSDM"
+    ],
+    "link": "https://bilety.railops.org",
+    "overview": "The shop sells seats on special, historic and tourist trains run by RailOps and its partners abroad. One order can hold the train, the event at the other end and the extras on the way.",
+    "challenge": "A heritage train is not a timetable product. Each run has its own coaches, its own partner and its own prices, often in another currency, and passengers care which seat in which coach they get.",
+    "solution": "The route map leads to the rides. Seats are picked on a drawing of the coach that will be in the train, with neighbours kept together. Prices show in the passenger’s currency next to the original one, and a chosen seat is held while they pay.",
+    "features": [
+      "Seat plan of the real coach, with free, taken and chosen seats",
+      "Route map where a line or a station leads to its rides",
+      "Prices in the passenger’s currency, with the original price beside them",
+      "Event tickets and extras in the same order, or added later from the account",
+      "A named PDF ticket with a 2D code, sent by e-mail",
+      "Seat changes until 48 hours before departure"
+    ],
+    "screenshots": [
+      "/work/retail-seats.webp",
+      "/work/retail-map.webp",
+      "/work/retail-ride.webp",
+      "/work/retail-extras.webp",
+      "/work/retail-home.webp"
+    ]
+  },
+  {
+    "id": "notatype",
+    "name": "Notatype",
+    "org": "Own product",
+    "year": "2026",
+    "role": "Design + Fullstack",
+    "summary": "Touch typing for the piano. A wrong key lands on the sheet as a red note, so your eyes never leave the page.",
+    "tags": [
+      "Web MIDI",
+      "MusicXML"
+    ],
+    "link": "https://notatype.app"
+  },
+  {
     "id": "shadowlynx-forest",
-    "num": "01",
     "name": "ShadowLynx Forest",
     "org": "ShadowLynx",
     "year": "2024",
@@ -16,8 +59,6 @@
       "PostgreSQL",
       "TypeScript"
     ],
-    "span": "span-6",
-    "featured": true,
     "link": "https://app.fursuitwalk.org/",
     "overview": "ShadowLynx Forest is a high-performance event operations engine designed for scale. It handles complex organizational hierarchies, multiple concurrent events, and diverse payment routing, providing a seamless experience from registration to physical product fulfillment.",
     "challenge": "Organizers needed a way to manage not just attendees, but also complex inventory and personalized physical assets (badges) at scale, while routing payments to different entities based on event ownership.",
@@ -40,9 +81,8 @@
   },
   {
     "id": "wez-zarezerwuj",
-    "num": "02",
     "name": "Weź Zarezerwuj",
-    "org": "Internal",
+    "org": "VFP Communications",
     "year": "2025",
     "role": "Fullstack",
     "summary": "Desk reservation system for hybrid open-space offices. Floor plans, recurring bookings and team-aware availability.",
@@ -52,27 +92,25 @@
       "Tailwind",
       "Hono"
     ],
-    "span": "span-6",
-    "overview": "A desk reservation product for organizations operating hybrid open-space offices. Built around a visual floor-plan picker rather than a list — booking a desk feels like picking a seat at the cinema.",
+    "overview": "A desk reservation product for organizations operating hybrid open-space offices. Built around a visual floor-plan picker rather than a list, so booking a desk feels like picking a seat at the cinema.",
     "challenge": "Hot-desking only works if employees can find their team and a workable spot in seconds. Most existing tools surface lists of room codes; they ignore the spatial reality of how people choose where to sit.",
     "solution": "An interactive SVG floor plan with live availability overlays and team-presence indicators. Recurring booking rules let users lock in their preferred desk for the days they come in, while admins manage zones and capacity.",
     "features": [
       "Interactive SVG floor plans with zoom and zone navigation",
       "Recurring reservations with conflict detection",
-      "Team awareness — see where your colleagues are sitting today",
+      "Team awareness: see where your colleagues are sitting today",
       "Admin tools for zones, capacity and blackout periods",
       "Calendar integrations for personal sync"
     ],
     "screenshots": [
-      "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/wezzarezerwuj_1.png",
+      "/work/wez-zarezerwuj.webp",
       "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/wezzarezerwuj_2.png",
       "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/wezzarezerwuj_3.png"
     ]
   },
   {
     "id": "railops-corporate",
-    "num": "03",
-    "name": "RailOps — Corporate Site",
+    "name": "railops.org",
     "org": "RailOps",
     "year": "2025",
     "role": "Design + Frontend",
@@ -82,8 +120,7 @@
       "PayloadCMS",
       "Tailwind"
     ],
-    "span": "span-4",
-    "overview": "The public face of RailOps — a corporate site that must speak to investors, regulators, prospective B2B customers and the curious public, in two languages, without becoming brittle every time a route changes.",
+    "overview": "The public face of RailOps: a corporate site that must speak to investors, regulators, prospective B2B customers and the curious public, in two languages, without becoming brittle every time a route changes.",
     "challenge": "Rail operators publish constantly: route additions, service notices, press releases, regulatory updates. The site had to give the comms team direct authoring power without involving a developer for every edit.",
     "solution": "PayloadCMS drives every block on every page. NextJS renders statically with on-demand revalidation. Live timetable widgets pull from the operations API.",
     "features": [
@@ -93,14 +130,13 @@
       "Press room with structured release archive"
     ],
     "screenshots": [
-      "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/railops_org_1.png",
-      "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/railops_org_2.png",
-      "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/railops_org_3.png"
-    ]
+      "/work/railops.webp",
+      "/work/railops-2.webp"
+    ],
+    "link": "https://railops.org"
   },
   {
     "id": "railops-ouroboros",
-    "num": "04",
     "name": "RailOps Ouroboros",
     "org": "RailOps",
     "year": "2025",
@@ -112,9 +148,7 @@
       "PostgreSQL",
       "TypeScript"
     ],
-    "span": "span-8",
-    "featured": true,
-    "overview": "Ouroboros is the operational nervous system for RailOps — the tool dispatchers, route engineers and document specialists actually live in. It plans trains, calculates traction, generates regulatory paperwork, and ties projects to schedules across multiple national networks.",
+    "overview": "Ouroboros is the operational nervous system for RailOps: the tool dispatchers, route engineers and document specialists live in. It plans trains, calculates traction, generates regulatory paperwork, and ties projects to schedules across multiple national networks.",
     "challenge": "International rail is a thicket of incompatible standards: signalling, traction power, paperwork, languages, time zones. Operators stitch this together with tribal knowledge and a Frankenstack of vendor tools. The brief: replace it.",
     "solution": "A modular NestJS backend with domain services for traction physics, route planning, and document generation. A NextJS operations console that gives dispatchers a single pane for projects, runs and paperwork. Carefully scoped permissions because actions in this system have real-world consequences.",
     "features": [
@@ -132,7 +166,6 @@
   },
   {
     "id": "railops-gtfs",
-    "num": "05",
     "name": "RailOps GTFS Live",
     "org": "RailOps",
     "year": "2025",
@@ -145,7 +178,6 @@
       "WebSockets",
       "NextJS"
     ],
-    "span": "span-6",
     "overview": "A real-time public transit tracking engine that serves as a core component of the RailOps Corporate ecosystem. It ingests high-frequency GTFS-Realtime feeds, normalizes vehicle telemetry, and provides live map visualization directly within the corporate site.",
     "challenge": "Live transit feeds arrive in different shapes and at different cadences. Riders want a single map; operators want a single API.",
     "solution": "A high-performance Hono-based streaming pipeline manages feed ingestion and normalization. Live vehicle positions are broadcast via WebSockets to a NextJS-powered dashboard integrated into the RailOps Corporate frontend, ensuring seamless real-time updates for riders.",
@@ -161,8 +193,7 @@
   },
   {
     "id": "silfur-corporate",
-    "num": "06",
-    "name": "SilFur — Corporate Site",
+    "name": "SilFur website",
     "org": "SilFur",
     "year": "2023",
     "role": "Design + Frontend",
@@ -173,8 +204,7 @@
       "Strapi",
       "Tailwind"
     ],
-    "span": "span-6",
-    "overview": "A polished marketing site for SilFur — the public anchor for the convention system that runs underneath it.",
+    "overview": "A polished marketing site for SilFur, the public anchor for the convention system that runs underneath it.",
     "challenge": "A community brand needs warmth without sacrificing professionalism, and self-edit power for a small team.",
     "solution": "React on the front, Strapi on the back. The visual system intentionally diverges from the convention app while sharing identity primitives.",
     "features": [
@@ -185,7 +215,6 @@
   },
   {
     "id": "silfur-convention",
-    "num": "07",
     "name": "SilFur Convention System",
     "org": "SilFur",
     "year": "2023",
@@ -198,7 +227,6 @@
       "React Native",
       "Stripe"
     ],
-    "span": "span-6",
     "overview": "The operational system behind SilFur conventions. Handles registration, hotel room claiming with roommate matching, dynamic scheduling, and the on-site mobile companion.",
     "challenge": "Conventions are a frenzy of micro-decisions: who shares a room, who is on which panel, who paid, who showed up. Spreadsheet workflows collapse the moment something changes.",
     "solution": "A NestJS API drives a React-based organizer console and an Expo-based attendee app. Payments through Stripe; rooms with a claim-and-confirm flow that prevents double-booking and surfaces roommate compatibility.",
@@ -212,9 +240,8 @@
   },
   {
     "id": "fuzzler",
-    "num": "08",
     "name": "Fuzzler",
-    "org": "Convention",
+    "org": "Fuzzler",
     "year": "2026",
     "role": "Design + Frontend",
     "status": "Shipped",
@@ -224,8 +251,7 @@
       "PayloadCMS",
       "Tailwind"
     ],
-    "span": "span-6",
-    "overview": "A short-lived but high-impact microsite for an annual convention — playful, motion-rich, and unapologetically branded.",
+    "overview": "A short-lived but high-impact microsite for an annual convention: playful, motion-rich, and unapologetically branded.",
     "challenge": "Stand out in a crowded convention calendar with a one-page experience that earns shares.",
     "solution": "A NextJS-powered microsite with content managed via PayloadCMS. The design focuses on high-impact visuals and motion choreography that scales across devices while remaining easy for the team to update.",
     "features": [
@@ -235,17 +261,15 @@
       "CMS-backed content management"
     ],
     "screenshots": [
-      "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/fuzzler_1.png",
-      "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/fuzzler_2.png",
-      "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/fuzzler_3.png",
-      "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/fuzzler_4.png"
-    ]
+      "/work/fuzzler.webp",
+      "/work/fuzzler-archive.webp"
+    ],
+    "link": "https://fuzzler.social"
   },
   {
     "id": "frustuitwalk",
-    "num": "09",
-    "name": "Warszawski Frustuitwalk",
-    "org": "Annual Event",
+    "name": "Warszawski Fursuitwalk",
+    "org": "Warszawski Fursuitwalk",
     "year": "2025",
     "role": "Design + Build",
     "summary": "Microsite for an annual Warsaw event built with NextJS and PayloadCMS. Wayfinding, schedule, simple registration.",
@@ -254,8 +278,7 @@
       "PayloadCMS",
       "Tailwind"
     ],
-    "span": "span-8",
-    "overview": "The web home for an annual event in Warsaw — wayfinding, schedule, registration, all in one focused page.",
+    "overview": "The web home for an annual event in Warsaw: wayfinding, schedule and registration, all in one focused page.",
     "challenge": "Make the event easy to discover, easy to attend, easy to share.",
     "solution": "A tightly-edited NextJS page with content managed via PayloadCMS. It integrates map embeds, dynamic schedules, and a streamlined registration funnel.",
     "features": [
@@ -273,9 +296,8 @@
   },
   {
     "id": "ameliowka",
-    "num": "10",
-    "name": "Ameliówka — Reservations",
-    "org": "Hotel Ops",
+    "name": "Ameliówka Reservations",
+    "org": "Hotel Ameliówka",
     "year": "2026",
     "role": "Fullstack",
     "summary": "Internal reservation system for stage and conference room bookings. Client management, internal hotel ops.",
@@ -284,8 +306,7 @@
       "Hono",
       "Tailwind"
     ],
-    "span": "span-4",
-    "overview": "An internal reservation system for a hotel — stage and conference room bookings, client management, internal-only operations tooling. No public-facing surface.",
+    "overview": "An internal reservation system for a hotel: stage and conference room bookings, client management and internal operations tooling. No public-facing surface.",
     "challenge": "The team had outgrown the spreadsheet-and-phone-call workflow. Bookings clashed, double-quotes leaked out, history was lost.",
     "solution": "A purpose-built internal app: clients, contacts, room calendar, quotes, contracts. Hono API, NextJS admin console.",
     "features": [
@@ -295,7 +316,7 @@
       "Internal audit trail"
     ],
     "screenshots": [
-      "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/ameliowka_1.png",
+      "/work/ameliowka.webp",
       "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/ameliowka_2.png",
       "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/ameliowka_3.png"
     ]
