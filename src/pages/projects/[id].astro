@@ -7,6 +7,7 @@ import Footer from '../../components/Footer.astro';
 import ClientFact from '../../components/ClientFact.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import ProjectGallery from '../../components/ProjectGallery.astro';
+import { projectSchema } from '../../lib/schema.js';
 import projects from '../../data/projects.json';
 import { demos } from '../../data/demos.js';
 
@@ -23,7 +24,7 @@ const others = [1, 2, 3].map((n) => projects[(at + n) % projects.length]);
 const { screenshots = [], features = [] } = project;
 const demo = demos[project.id];
 ---
-<Base title={`${project.name}, a ReqLynx project`} description={project.summary}>
+<Base title={`${project.name}, a ReqLynx project`} description={project.summary} type="article" image={`/og/${project.id}.png`} imageAlt={`${project.name}. ${project.summary}`} schema={projectSchema(project)}>
   <Nav />
   <main>
     <section class="project-head">

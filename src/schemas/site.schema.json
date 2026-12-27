@@ -54,6 +54,9 @@
     "brand",
     "mail",
     "call",
+    "title",
+    "jobTitle",
+    "company",
     "nav",
     "hero",
     "roles",
@@ -70,6 +73,26 @@
     },
     "call": {
       "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "description": "Tytuł strony głównej w wyszukiwarce, do około 60 znaków"
+    },
+    "jobTitle": {
+      "type": "string"
+    },
+    "company": {
+      "type": "object",
+      "description": "Dane rejestrowe firmy. Trafiają do stopki, JSON-LD i llms.txt.",
+      "required": ["legalName", "vatId", "street", "postalCode", "city", "country"],
+      "properties": {
+        "legalName": { "type": "string" },
+        "vatId": { "type": "string", "pattern": "^PL[0-9]{10}$" },
+        "street": { "type": "string" },
+        "postalCode": { "type": "string" },
+        "city": { "type": "string" },
+        "country": { "type": "string" }
+      }
     },
     "nav": {
       "$ref": "#/definitions/links"

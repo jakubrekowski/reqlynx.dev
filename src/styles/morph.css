@@ -1,5 +1,4 @@
-/* Przejście na stronę projektu. Nazwy nadaje scripts/morph.js. */
-@view-transition { navigation: auto; }
+/* Przejście na stronę projektu. Nazwy nadaje scripts/morph.js, a włącza je Base.astro. */
 
 .morph-title { view-transition-name: title; width: fit-content; }
 .morph-shot { view-transition-name: shot; }
@@ -42,7 +41,3 @@
 .sticker-parts { position: fixed; z-index: 70; pointer-events: none; }
 .sticker-parts > * { position: absolute; max-width: none; }
 .sticker-parts > div { font-family: "Unbounded", sans-serif; font-weight: 700; line-height: 1; white-space: nowrap; color: #f6f8f9; }
-
-@media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-}

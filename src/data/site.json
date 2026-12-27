@@ -3,6 +3,16 @@
   "brand": "ReqLynx Digitalworks",
   "mail": "hello@reqlynx.dev",
   "call": "https://calendar.app.google/xRMfhvrAsEg2vkpz9",
+  "title": "Jakub Rekowski, fullstack developer and architect | ReqLynx",
+  "jobTitle": "Fullstack developer, software architect and designer",
+  "company": {
+    "legalName": "Jakub Rekowski",
+    "vatId": "PL8993004325",
+    "street": "Sucha 3",
+    "postalCode": "50-086",
+    "city": "Wrocław",
+    "country": "PL"
+  },
   "nav": [
     {
       "label": "Clients",

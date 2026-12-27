@@ -1,0 +1,19 @@
+/* Taśma smyczy przy linkach do sekcji. Ruch liczy scripts/strap.js. */
+.wipe { position: fixed; inset: 0; z-index: 90; overflow: hidden; pointer-events: none; view-transition-name: wipe; }
+.wipe-strap {
+  position: absolute; left: -5%; top: 0; width: 110%; height: clamp(52px, 6vw, 88px);
+  display: flex; align-items: center; overflow: hidden; background: var(--acc); will-change: transform;
+}
+.wipe-text { flex: none; white-space: nowrap; font: 800 clamp(24px, 2.9vw, 42px) / 1 var(--title); letter-spacing: -.03em; color: #07080a; will-change: transform; }
+
+section[id]:focus { outline: none; }
+
+.is-wiping :is(.morph-title, .morph-shot) { view-transition-name: none !important; }
+.is-wiping::view-transition { pointer-events: none; }
+.is-wiping::view-transition-group(root),
+.is-wiping::view-transition-new(root),
+.is-wiping::view-transition-old(root),
+.is-wiping::view-transition-group(wipe),
+.is-wiping::view-transition-new(wipe) { animation: none; mix-blend-mode: normal; }
+.is-wiping::view-transition-old(root) { z-index: 1; }
+.is-wiping::view-transition-group(wipe) { z-index: 10; }

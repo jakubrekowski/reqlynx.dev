@@ -1,11 +1,26 @@
 ---
 import '../styles/global.css';
 import '../styles/morph.css';
+import '../styles/strap.css';
+import site from '../data/site.json';
+import { absolute, toJsonLd } from '../lib/schema.js';
+import strap from '../scripts/strap.js?raw';
 interface Props {
   title: string;
   description?: string;
+  /** Obraz podglądu linku, 1200 x 630. Generuje go pages/og/[id].png.js. */
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  /** Węzły JSON-LD, zob. lib/schema.js. */
+  schema?: object[];
 }
-const { title, description } = Astro.props;
+const {
+  title, description, type = 'website', schema,
+  image = '/og/home.png', imageAlt = `${site.brand}: ${site.hero.heading}`,
+} = Astro.props;
+const url = absolute(Astro.url.pathname);
+const picture = absolute(image);
 ---
 <!doctype html>
 <html lang="en">
@@ -14,6 +29,25 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={url} />
+    <meta name="author" content="Jakub Rekowski" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={picture} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {schema && <script is:inline type="application/ld+json" set:html={toJsonLd(schema)} />}
     <meta name="theme-color" content="#07080a" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -21,6 +55,9 @@ const { title, description } = Astro.props;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet" />
+    <!-- wprost w head: z pliku CSS zgoda na przejście czasem dociera za późno i animacja przepada -->
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <script is:inline set:html={strap}></script>
     <slot name="head" />
   </head>
   <body>

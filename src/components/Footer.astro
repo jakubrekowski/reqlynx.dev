@@ -1,7 +1,11 @@
 ---
 import site from '../data/site.json';
+const { company } = site;
 ---
 <footer class="bottom">
-  <span>{site.footer.text}</span>
+  <span>
+    {site.footer.text}
+    <small>{company.street}, {company.postalCode} {company.city}, VAT {company.vatId}</small>
+  </span>
   <span>{site.footer.links.map((l) => <a href={l.href}>{l.label}</a>)}</span>
 </footer>
