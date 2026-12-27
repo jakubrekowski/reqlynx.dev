@@ -1,7 +1,7 @@
 """Składa paczkę z marką: PNG i PDF logo, ikony, grafiki społecznościowe, kolory i fonty.
 
-Kolejność: fonts.py, logo.py, pack.py, wydruk brandbook.html do PDF, pack.py --zip.
-Wymaga rsvg-convert i magick w PATH. Pliki trafiają do public/brand, skąd bierze je strona /brand.
+Całość uruchamia brand/build.sh.
+Pliki trafiają do public/brand, skąd bierze je strona /brand.
 """
 import json
 import pathlib

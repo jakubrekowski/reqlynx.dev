@@ -1,43 +1,40 @@
-# Astro Starter Kit: Minimal
+# reqlynx.dev
+
+Portfolio of ReqLynx Digitalworks. A static [Astro](https://astro.build) site, with the interactive parts in plain JavaScript.
+
+## Run it
+
+You need [Bun](https://bun.sh) and Node 22.12 or newer.
 
 ```sh
-bun create astro@latest -- --template minimal
+bun install
+bun dev          # http://localhost:4321
+bun run build    # writes dist/
+bun run preview  # serves dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Where things are
 
-## 🚀 Project Structure
+| Path | What it holds |
+| :-- | :-- |
+| `src/data/site.json` | Texts, menu and links of the home page |
+| `src/data/projects.json` | All projects, one page each |
+| `src/data/wall.js` | Stickers on the home page: clients and featured projects |
+| `src/data/demos.js` | Heading and text of each project demo |
+| `src/scripts/demos/` | The demos. A file named after a project id loads on that project's page |
+| `src/scripts/stickers.js`, `vinyl.js` | Peeling, moving and drawing stickers |
+| `src/pages/projects/notatype.astro` | Notatype has a page of its own |
+| `public/clients/` | Client logos, always SVG |
+| `public/piano/` | Samples for the Notatype demo: Splendid Grand Piano by Akai, public domain |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Brand files
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+`/brand` lists everything in `public/brand`. The page is not indexed and nothing links to it. Those files are generated, so change the sources in `brand/` and run:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install fonttools uharfbuzz
+PYTHON=$PWD/.venv/bin/python brand/build.sh
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+It also needs `rsvg-convert`, ImageMagick and Chrome.

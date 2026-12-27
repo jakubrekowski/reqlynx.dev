@@ -1,4 +1,4 @@
-/* source: Tailwind ma skanować tylko src, bez folderu concepts */
+/* source: Tailwind ma skanować tylko src */
 @import "tailwindcss" source("../");
 
 :root {
