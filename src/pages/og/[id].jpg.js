@@ -7,4 +7,4 @@ export const getStaticPaths = () => [
 ];
 
 export const GET = async ({ props }) =>
-  new Response(await (props.project ? projectImage(props.project) : homeImage()), { headers: { 'Content-Type': 'image/png' } });
+  new Response(await (props.project ? projectImage(props.project) : homeImage()), { headers: { 'Content-Type': 'image/jpeg' } });

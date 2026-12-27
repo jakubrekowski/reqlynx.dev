@@ -24,7 +24,7 @@ const others = [1, 2, 3].map((n) => projects[(at + n) % projects.length]);
 const { screenshots = [], features = [] } = project;
 const demo = demos[project.id];
 ---
-<Base title={`${project.name}, a ReqLynx project`} description={project.summary} type="article" image={`/og/${project.id}.png`} imageAlt={`${project.name}. ${project.summary}`} schema={projectSchema(project)}>
+<Base title={`${project.name}, a ReqLynx project`} description={project.summary} type="article" image={`/og/${project.id}.jpg`} imageAlt={`${project.name}. ${project.summary}`} schema={projectSchema(project)}>
   <Nav />
   <main>
     <section class="project-head">

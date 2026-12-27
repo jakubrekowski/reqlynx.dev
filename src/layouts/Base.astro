@@ -8,7 +8,7 @@ import strap from '../scripts/strap.js?raw';
 interface Props {
   title: string;
   description?: string;
-  /** Obraz podglądu linku, 1200 x 630. Generuje go pages/og/[id].png.js. */
+  /** Obraz podglądu linku, 1200 x 630. Generuje go pages/og/[id].jpg.js. */
   image?: string;
   imageAlt?: string;
   type?: 'website' | 'article';
@@ -17,7 +17,7 @@ interface Props {
 }
 const {
   title, description, type = 'website', schema,
-  image = '/og/home.png', imageAlt = `${site.brand}: ${site.hero.heading}`,
+  image = '/og/home.jpg', imageAlt = `${site.brand}: ${site.hero.heading}`,
 } = Astro.props;
 const url = absolute(Astro.url.pathname);
 const picture = absolute(image);
@@ -38,7 +38,7 @@ const picture = absolute(image);
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:image" content={picture} />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={imageAlt} />

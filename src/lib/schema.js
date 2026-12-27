@@ -23,7 +23,7 @@ const organization = {
   legalName: company.legalName,
   url: HOME,
   logo: { '@type': 'ImageObject', url: absolute('/brand/icons/app-icon-512.png'), width: 512, height: 512 },
-  image: absolute('/og/home.png'),
+  image: absolute('/og/home.jpg'),
   description: site.hero.text,
   email: site.mail,
   vatID: company.vatId,
@@ -72,7 +72,7 @@ export const homeSchema = () => [
     inLanguage: 'en',
     isPartOf: { '@id': SITE },
     about: { '@id': ORG },
-    primaryImageOfPage: { '@type': 'ImageObject', url: absolute('/og/home.png') },
+    primaryImageOfPage: { '@type': 'ImageObject', url: absolute('/og/home.jpg') },
     mainEntity: {
       '@type': 'ItemList',
       name: site.projects.heading,
@@ -83,7 +83,7 @@ export const homeSchema = () => [
 
 export const projectSchema = (project) => {
   const url = projectUrl(project);
-  const image = absolute(`/og/${project.id}.png`);
+  const image = absolute(`/og/${project.id}.jpg`);
   return [
     organization,
     person,
