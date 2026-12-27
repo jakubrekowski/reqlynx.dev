@@ -267,31 +267,69 @@
     "link": "https://fuzzler.social"
   },
   {
+    "id": "safe-fursuiting",
+    "name": "Safe Fursuiting",
+    "org": "Own product",
+    "year": "2026",
+    "role": "Design + Build",
+    "summary": "How to spot overheating in a fursuit, and what to do about it. A guide in 12 languages, with posters to print.",
+    "tags": [
+      "Astro",
+      "TypeScript",
+      "Cloudflare Workers"
+    ],
+    "link": "https://safe.fursuiting.org",
+    "overview": "A fursuit hides how someone feels: the mask keeps smiling even when the person inside is about to faint. Safe Fursuiting puts first aid, breaks, cleaning and advice for organisers in one place. It’s an independent project, free to share for non-commercial use.",
+    "challenge": "Heat exhaustion and heat stroke can look alike, but only one of them means calling an ambulance at once. The answer has to be clear to a stressed person on a phone, in their own language, with an emergency number that works where they are.",
+    "solution": "First aid starts with one question and two big buttons. Each answer opens its own steps and a timer. The advice comes from published first aid guidelines, listed on every page, and our own suggestions are marked as ours. The website and the posters share one set of texts, so they can’t drift apart.",
+    "features": [
+      "Symptoms of heat exhaustion and heat stroke side by side on one figure",
+      "First aid steps with a timer for each case",
+      "A slider that shows when to drink, rest and take the head off",
+      "Drying times for every part of the suit",
+      "A guide for organisers: lounge plan, checklist, heat limits and a water calculator",
+      "Two posters in 12 languages, ready for A3, print shops and social media",
+      "A plain text version of everything"
+    ],
+    "screenshots": [
+      "/work/safe-fursuiting.webp",
+      "/work/safe-breaks.webp",
+      "/work/safe-care.webp",
+      "/work/safe-lounge.webp",
+      "/work/safe-posters.webp"
+    ]
+  },
+  {
     "id": "frustuitwalk",
     "name": "Warszawski Fursuitwalk",
     "org": "Warszawski Fursuitwalk",
-    "year": "2025",
-    "role": "Design + Build",
-    "summary": "Microsite for an annual Warsaw event built with NextJS and PayloadCMS. Wayfinding, schedule, simple registration.",
+    "year": "2026",
+    "role": "Design + Fullstack",
+    "summary": "The website of Warsaw’s annual fursuit parade. Scroll to walk the route, make your badge and find a train that gets you there on time.",
     "tags": [
       "NextJS",
       "PayloadCMS",
+      "PostgreSQL",
       "Tailwind"
     ],
-    "overview": "The web home for an annual event in Warsaw: wayfinding, schedule and registration, all in one focused page.",
-    "challenge": "Make the event easy to discover, easy to attend, easy to share.",
-    "solution": "A tightly-edited NextJS page with content managed via PayloadCMS. It integrates map embeds, dynamic schedules, and a streamlined registration funnel.",
+    "overview": "About 2,000 people walked through the centre of Warsaw with WFW in June 2026. The website covers the whole year around that one day: the route, the timetable, badges, forms, documents, photos and an archive of past walks, in Polish and English.",
+    "challenge": "One website has to do three different jobs. Before the walk people ask how to get there and what to bring. On the day they need to know where the walk is. Afterwards they want the photos. The team are volunteers, so they have to run all of it without a developer.",
+    "solution": "Organisers build pages from blocks. The site knows the date of the walk and swaps the messages, buttons and sections before, during and after it. The city is drawn in code, so it moves as you scroll, and past walks get their own look: an underground archive you reach by metro.",
     "features": [
-      "Map-based wayfinding",
-      "Day-by-day schedule",
-      "Lightweight registration",
-      "CMS-backed content updates"
+      "A 2.1 km walk through a drawn Warsaw, with every stop on a map",
+      "Badge maker with your nickname, role and picture, and an order form for a printed one",
+      "Travel planner with connections from any town to the meeting point",
+      "A packing list based on your age and whether you come in a fursuit",
+      "Photo gallery built from albums that visitors send in and organisers approve",
+      "Form builder with Telegram, Discord and Google sign-in",
+      "Rules and consent forms with a version history and ready PDFs"
     ],
     "screenshots": [
-      "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/wfw_1.png",
-      "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/wfw_2.png",
-      "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/wfw_3.png",
-      "https://storage.googleapis.com/reqlynx-cdn/reqlynx-dev-work/wfw_4.png"
+      "/work/wfw.webp",
+      "/work/wfw-route.webp",
+      "/work/wfw-badge.webp",
+      "/work/wfw-travel.webp",
+      "/work/wfw-archive.webp"
     ]
   },
   {

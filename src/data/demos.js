@@ -29,8 +29,12 @@ export const demos = {
     text: 'Paste a link to an album or a film. The archive works out where it lives and lays the board out again, so albums and films always fit together.',
   },
   frustuitwalk: {
-    title: 'Pick a colour, get a section',
-    text: 'Editors choose from the event’s own palettes, so every section stays on brand and the text stays readable.',
+    title: 'Run the page through the year',
+    text: 'Pick a moment and sections come and go. Click a section to change its colour, or send the whole page underground, where past walks live. The waves always match their neighbours.',
+  },
+  'safe-fursuiting': {
+    title: 'Buy water for the walk',
+    text: 'The calculator and the heat limits from the guide for organisers. Set the size of the walk, then turn up the heat.',
   },
   ameliowka: {
     title: 'Put an event in the calendar',

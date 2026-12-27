@@ -9,7 +9,7 @@ export const clients = [
   },
   {
     name: 'Warszawski Fursuitwalk', logo: '/clients/wfw.svg', width: 390, ratio: 1.834,
-    text: 'The annual parade in Warsaw. I built and designed the website.',
+    text: 'The annual parade in Warsaw. I designed and built the website, from the route you can walk to the badge maker.',
   },
   {
     name: 'Fuzzler', logo: '/clients/fuzzler.svg', width: 620, ratio: 4.02,
@@ -52,7 +52,7 @@ export const projects = [
     by: 'VFP Communications, 2025.', text: 'Book a desk the way you book a cinema seat: on the floor plan, next to your team.',
   },
   {
-    id: 'ameliowka', name: 'Ameliówka Reservations', win: 'The calendar says no before you do', shot: '/work/ameliowka.webp', shape: 'folder', tab: '#c98a3a',
-    by: 'Hotel Ameliówka, 2026.', text: 'Stage and conference rooms in one calendar that refuses a double booking.',
+    id: 'safe-fursuiting', name: 'Safe Fursuiting', win: 'One question decides: rest or 112', shot: '/work/safe-fursuiting.webp', shape: 'round',
+    by: 'My own project, 2026.', text: 'First aid for people who overheat in a fursuit. In 12 languages, with posters to print.',
   },
 ];
